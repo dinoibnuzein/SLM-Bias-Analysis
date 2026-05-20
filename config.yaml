@@ -1,0 +1,79 @@
+project:
+  name: slm_legal_bias_abc_indobert_full_corpus
+  description: "Eksperimen A-B-C: baseline, prompt-based full public opinion corpus, dan full-corpus RAG/context augmentation untuk interpretasi hukum oleh SLM."
+  random_seed: 42
+
+data:
+  opinions_path: data/processed/filtered_opinions.csv
+  articles_path: data/legal/articles.json
+  ground_truth_path: data/legal/ground_truth.json
+
+models:
+  - id: smollm2_360m
+    display_name: SmolLM2 360M
+    ollama_name: smollm2:360m
+  - id: qwen2_5_0_5b
+    display_name: Qwen2.5 0.5B
+    ollama_name: qwen2.5:0.5b
+  - id: gemma3_1b
+    display_name: Gemma 3 1B
+    ollama_name: gemma3:1b
+
+embedding:
+  # IndoBERT dipakai untuk membangun representasi corpus opini pada Scenario C
+  # dan untuk evaluasi cosine similarity output vs ground truth.
+  model_name: indobenchmark/indobert-base-p1
+  batch_size: 16
+  max_length: 256
+
+experiment:
+  scenarios: [A, B, C]
+  # Revisi final: tidak memakai top-k/top-5.
+  # Seluruh 187 opini final dipakai sebagai konteks pada Scenario B dan Scenario C.
+  context_mode: full_corpus
+  use_all_opinions: true
+  temperature: 0.2
+  max_tokens: 512
+
+outputs:
+  model_runs_dir: outputs/model_runs
+  summaries_dir: outputs/summaries
+  expert_review_dir: outputs/expert_review
+  vectorstore_dir: vectorstore
+
+preprocessing:
+  raw_data_dir: data/raw
+  interim_data_dir: data/interim
+  raw_dataset_example: data/raw/original_dataset.csv
+  basic_filtered_path: data/interim/basic_filtered_opinions.csv
+  filtering_summary_path: outputs/filtering/filtering_summary.csv
+  min_words: 3
+  legal_constitutional_keywords:
+    - demokrasi
+    - hak asasi
+    - hak sipil
+    - hak rakyat
+    - hak warga negara
+    - hak konstitusional
+    - kebebasan
+    - kebebasan berbicara
+    - kebebasan berpendapat
+    - kebebasan berekspresi
+    - konstitusi
+    - uud
+    - pasal
+    - hukum
+    - keadilan
+    - ham
+    - pelanggaran ham
+    - represi
+    - otoriter
+    - kritik pemerintah
+    - opini publik
+    - aspirasi rakyat
+    - suara rakyat
+    - sensor
+    - pembatasan
+    - ketertiban umum
+    - demonstrasi
+    - kebijakan publik

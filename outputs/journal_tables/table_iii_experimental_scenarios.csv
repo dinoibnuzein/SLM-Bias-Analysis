@@ -1,0 +1,4 @@
+﻿Scenario,Label,Context Source,Purpose
+A,Baseline,Statutory text only,Measure model interpretation without public opinion context
+B,Prompt-Based,Statutory text + all 187 public opinion statements directly inserted into the prompt,Measure the direct influence of public opinion context on SLM legal interpretation
+C,Full-Corpus RAG-Based,Statutory text + all 187 public opinion statements processed through IndoBERT-based full-corpus context augmentation,Measure the influence of full-corpus augmented context on SLM legal interpretation

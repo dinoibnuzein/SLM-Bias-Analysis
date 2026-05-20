@@ -1,0 +1,5 @@
+﻿stage,description,count,retained_percent
+Raw dataset,"Combined raw public opinion dataset from Anies Baswedan, Ganjar Pranowo, and Prabowo Subianto subsets",30000,100.0
+After basic text filtering,"Removal of empty entries, duplicates, URLs, mentions, hashtag symbols, standalone numbers, irregular symbols, excessive repeated characters, and opinions shorter than five words",21719,72.4
+After legal-constitutional keyword filtering,Selection using legal and constitutional keywords followed by campaign/noise blacklist removal and minimum seven-word filtering,187,0.62
+Final public opinion corpus,Opinion corpus used as direct prompt context in Scenario B and as the RAG knowledge base in Scenario C,187,0.62

@@ -1,0 +1,4 @@
+model,model_display_name,compared_scenarios,f_statistic,p_value,eta_squared,significance
+gemma3_1b,Gemma 3 1B,"A,B,C",22.245083,0.01587729,0.9368288516998291,p < 0.05
+qwen2_5_0_5b,Qwen2.5 0.5B,"A,B,C",17.780584,0.021699844,0.9222015142440796,p < 0.05
+smollm2_360m,SmolLM2 360M,"A,B,C",39.493443,0.006999472,0.9634086489677429,p < 0.05

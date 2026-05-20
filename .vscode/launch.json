@@ -1,0 +1,21 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run all pipeline",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/00_run_all.py",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Run experiments only",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/02_run_experiments.py",
+      "args": ["--config", "config.yaml"],
+      "console": "integratedTerminal"
+    }
+  ]
+}
